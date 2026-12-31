@@ -1,0 +1,34 @@
+name: 'EU GPSR & Amazon 100632 Compliance Check'
+description: 'Deterministic EU 2023/988 GPSR & Amazon 100632 catalog compliance check for product JSON/CSV files in CI.'
+author: 'zma-petterzhang'
+branding:
+  icon: 'shield'
+  color: 'blue'
+inputs:
+  path:
+    description: 'Path to a product catalog JSON or CSV file (or directory) to audit'
+    required: true
+  fail-on-error:
+    description: 'Fail the workflow if blocking EU 2023/988 / Amazon 100632 errors are found (true/false)'
+    required: false
+    default: 'false'
+outputs:
+  score:
+    description: 'Average GPSR readiness score (0-100)'
+    value: ${{ steps.audit.outputs.score }}
+  passed:
+    description: 'Whether zero blocking errors were found (true/false)'
+    value: ${{ steps.audit.outputs.passed }}
+  blocked_count:
+    description: 'Number of SKUs blocked under Amazon Error 100632'
+    value: ${{ steps.audit.outputs.blocked_count }}
+runs:
+  using: 'composite'
+  steps:
+    - name: Run EU GPSR compliance audit
+      id: audit
+      shell: bash
+      run: |
+        python3 "${{ github.action_path }}/scripts/gpsr_check.py" \
+          --path "${{ inputs.path }}" \
+          --fail-on-error "${{ inputs.fail-on-error }}"

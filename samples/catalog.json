@@ -1,0 +1,20 @@
+[
+  {
+    "product_name": "USB-C Mini Desk Fan",
+    "model_sku": "HZ-FAN-2027",
+    "batch_or_gtin": "6971234567890",
+    "category": "electronics",
+    "specs": { "voltage_or_battery": "5V DC / Li-ion 3.7V" },
+    "manufacturer": {
+      "name": "Hangzhou Breeze Tech Co., Ltd.",
+      "address": "No. 88 Wenyi West Rd, Hangzhou 310012",
+      "contact": "compliance@breezetech.example"
+    },
+    "eu_rp": {
+      "name": "EuroRep GmbH",
+      "address": "Königsallee 15, 40212 Düsseldorf",
+      "country": "DE",
+      "contact": "gpsr@eurorep.example"
+    }
+  }
+]
